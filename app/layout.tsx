@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
 import PageLayout from "./components/PageLayout";
@@ -12,7 +11,6 @@ const APP_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-
   applicationName: "Aptro",
 
   verification: {
@@ -26,48 +24,24 @@ export const metadata: Metadata = {
 
   description: APP_DESCRIPTION,
 
-  keywords: [
-    "best GST billing app",
-    "GST billing app for small business",
-    "GST invoice maker app",
-    "GST billing software India",
-    "billing and inventory management app",
-    "wholesale order management app",
-    "Aptro",
-  ],
-
   authors: [
-    {
-      name: "Hiren Masaliya",
-      url: "https://hirenmasaliya.vercel.app/",
-    },
+    { name: "Hiren Masaliya", url: "https://hirenmasaliya.vercel.app/" },
   ],
 
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-IN": "/",
-    },
-  },
+  // NO canonical / alternates here. Each page sets its own.
 
   appLinks: {
     android: {
       package: "com.hirenmasaliya.aptro",
       app_name: "Aptro",
     },
-    web: {
-      url: SITE_URL,
-      should_fallback: true,
-    },
   },
 
+  // NO openGraph.url here. Each page sets its own.
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: SITE_URL,
     siteName: "Aptro",
-    title: "Best GST Billing App for Small Businesses | Aptro",
-    description: APP_DESCRIPTION,
     images: [
       {
         url: "/og-image.png",
@@ -80,8 +54,6 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Best GST Billing App for Small Businesses | Aptro",
-    description: APP_DESCRIPTION,
     images: ["/og-image.png"],
   },
 
@@ -131,9 +103,7 @@ const softwareApplicationSchema = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN" className="scroll-smooth">
       <body className="bg-[#050505] text-white selection:bg-blue-500/30">
@@ -146,7 +116,6 @@ export default function RootLayout({
             ),
           }}
         />
-
         <PageLayout>{children}</PageLayout>
       </body>
     </html>
