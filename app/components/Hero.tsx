@@ -58,7 +58,7 @@ const features = [
 
 export default function Hero() {
   return (
-    <header className="relative flex min-h-[90vh] flex-col items-center justify-center overflow-hidden bg-[#F8F9FA] pb-32 pt-8">
+    <header className="relative flex min-h-[90vh] flex-col items-center justify-center overflow-hidden bg-white pb-32 pt-8">
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-8">
           {/* Hero content */}

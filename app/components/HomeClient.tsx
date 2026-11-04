@@ -197,36 +197,18 @@ export default function HomeClient() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-x-clip bg-[#F8F9FA] font-sans text-[#202124] selection:bg-[#D3E3FD] selection:text-[#041E49]">
+    <main className="relative min-h-screen overflow-x-clip bg-white font-sans text-[#202124] selection:bg-[#D3E3FD] selection:text-[#041E49]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
 
       <div className="relative z-10 pt-16">
-        {/* Hero (keep the H1 inside this component) */}
         <Hero />
-        <div ref={heroEnd} aria-hidden="true" />
 
-        {/* Quick trust strip */}
-        <section aria-label="Key capabilities" className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
-          <ul className="grid grid-cols-2 gap-3 rounded-2xl border border-[#DADCE0] bg-white p-4 shadow-sm md:grid-cols-4 md:p-5">
-            {QUICK_POINTS.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-3 rounded-xl px-2 py-2">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FE] text-[#1A73E8]">
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                <span className="text-[14px] font-medium leading-snug text-[#3C4043]">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="flex flex-col gap-y-20 pb-24 pt-20 md:gap-y-28 md:pb-32 md:pt-28">
-          {/* Core features */}
+        <div className="flex flex-col gap-y-20 pb-24 md:gap-y-28 md:pb-32">
           <Features />
-
-          {/* Product showcase */}
+          
           <section aria-labelledby="showcase-heading" className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
             <motion.div {...reveal}>
               <SectionHead
