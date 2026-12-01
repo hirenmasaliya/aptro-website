@@ -1,0 +1,18 @@
+# Aptro — GST Billing, Inventory & Business Management App
+
+> Aptro is an all-in-one GST billing, inventory management, B2B order, digital khata, and staff attendance & payroll app built for Indian SMEs, wholesalers, retailers, and freelancers.
+
+## Core Links
+- Website: https://aptro.vercel.app
+- Android App (Google Play): https://play.google.com/store/apps/details?id=com.hirenmasaliya.aptro
+- Features: https://aptro.vercel.app/features
+- Industry Solutions: https://aptro.vercel.app/solutions
+- Pricing: https://aptro.vercel.app/pricing
+- Download: https://aptro.vercel.app/download
+
+## Core Modules
+- GST & Non-GST Invoicing (e-Invoice & e-Way Bill ready)
+- Real-Time Inventory & Stock Management (batch, expiry, low-stock alerts)
+- B2B Order Management & Digital Khata (party-wise ledger & payment reminders)
+- Staff Attendance & Payroll Records
+- Multi-Device Sync (Android & Web Dashboard)

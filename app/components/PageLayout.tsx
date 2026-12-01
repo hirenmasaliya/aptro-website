@@ -1,4 +1,3 @@
-
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -13,30 +12,40 @@ export default function PageLayout({
 }) {
   const pathname = usePathname();
 
-  // Hide Navbar and Footer on exact routes
+  // Hide Navbar, Footer, and DownloadBanner on exact routes
   const exactHiddenRoutes = ["/privacy", "/terms"];
 
-  // Hide Navbar and Footer on all nested routes
-  const hiddenPrefixes = ["/partner", "/business", "/docs", "/tools", '/login', '/signup', '/dashboard'];
+  // Hide Navbar, Footer, and DownloadBanner on all nested routes
+  const hiddenPrefixes = [
+    "/partner",
+    "/business",
+    "/docs",
+    "/tools",
+    "/login",
+    "/signup",
+    "/dashboard",
+  ];
 
-  const hideNavAndFooter =
+  const hideShell =
     exactHiddenRoutes.includes(pathname) ||
     hiddenPrefixes.some(
-      (prefix) =>
-        pathname === prefix || pathname.startsWith(`${prefix}/`)
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
     );
 
   return (
     <>
-      {!hideNavAndFooter && <Navbar />}
+      {!hideShell && <Navbar />}
 
-      <div className="min-h-[calc(100vh-200px)]">
-        {children}
-      </div>
+      <div className="min-h-[calc(100vh-200px)]">{children}</div>
 
-      {!hideNavAndFooter && <Footer />}
+      {!hideShell && <Footer />}
 
-      {!hideNavAndFooter && <DownloadBanner />}
+      {/* Mobile-only DownloadBanner (< 768px) */}
+      {!hideShell && (
+        <div className="block md:hidden">
+          <DownloadBanner />
+        </div>
+      )}
     </>
   );
 }
