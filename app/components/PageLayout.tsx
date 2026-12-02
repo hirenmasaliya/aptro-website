@@ -13,7 +13,7 @@ export default function PageLayout({
   const pathname = usePathname();
 
   // Hide Navbar, Footer, and DownloadBanner on exact routes
-  const exactHiddenRoutes = ["/privacy", "/terms"];
+  const exactHiddenRoutes = ["/privacy", "/terms", "/free-gst-invoice-generator"];
 
   // Hide Navbar, Footer, and DownloadBanner on all nested routes
   const hiddenPrefixes = [

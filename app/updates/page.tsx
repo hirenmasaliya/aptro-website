@@ -1,45 +1,41 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import { 
-  Rocket, 
-  Bug, 
-  Zap, 
-  ArrowRight, 
-  Calendar, 
+import React, { useState, useEffect, useMemo } from "react";
+import {
+  Rocket,
+  Bug,
+  Zap,
+  ArrowRight,
+  Calendar,
   Sparkles,
   ShieldCheck,
   Cpu,
   CheckCircle2,
   Mail,
   Link as LinkIcon,
-  Check
+  Check,
 } from "lucide-react";
-import { motion, AnimatePresence, Variants, Easing } from "framer-motion";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { motion, AnimatePresence, useReducedMotion, type Variants, type Easing } from "framer-motion";
 
-const jakarta = Plus_Jakarta_Sans({ 
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// Google Material Design Standard Easing
 const materialEasing: Easing = [0.2, 0, 0, 1];
 
 const fadeUpItem: Variants = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: materialEasing } }
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.48, ease: materialEasing },
+  },
 };
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 }
-  }
+    transition: { staggerChildren: 0.07, delayChildren: 0.08 },
+  },
 };
 
-// --- Types & Schema Definition ---
 type ChangeType = "Feature" | "Improvement" | "Fix" | "Security";
 
 interface ChangeItem {
@@ -57,105 +53,208 @@ interface Release {
   isLatest: boolean;
 }
 
-// --- Live Deployment Data ---
+// Current version v1.8.6 with +1 version increments
 const releases: Release[] = [
   {
-    version: "v1.7.1",
-    build: "Build 21",
-    date: "June 18, 2026",
-    title: "The Sync & Security Update",
-    description: "A focused update improving multi-device synchronization speed, data safety with updated encryption, and clearer reports for business ledgers.",
+    version: "v1.8.6",
+    build: "Build 26",
+    date: "November 28, 2026",
+    title: "Tally-Style Ledgers & Faster GST Billing",
+    description:
+      "Refined invoice printing templates, clearer party balance statements, and smoother multi-device sync for daily shop and wholesale billing.",
     changes: [
-      { type: "Feature", text: "Advanced Ledger Export: Download easy-to-read CSV and PDF reports with custom dates and multi-currency formats." },
-      { type: "Improvement", text: "Faster Cloud Sync: Redesigned the sync engine to update data 65% faster across all your phones and computers." },
-      { type: "Security", text: "Enhanced Data Protection: Upgraded login sessions and sensitive business data to industry-leading AES-256 encryption." },
-      { type: "Fix", text: "Fixed an issue where the app slowed down when running in the background on battery saver mode." }
+      {
+        type: "Feature",
+        text: "Tally-Style Ledger PDFs: Generate clean debit/credit party statements with opening and closing balances for quick sharing.",
+      },
+      {
+        type: "Improvement",
+        text: "Faster Invoice & Stock Sync: Reduced bill save latency and kept item quantities synced across mobile and web.",
+      },
+      {
+        type: "Fix",
+        text: "Fixed a minor alignment issue on compact invoice layouts when line items include long product descriptions.",
+      },
+      {
+        type: "Security",
+        text: "Strengthened session token handling and account access checks across workspace views.",
+      },
     ],
-    isLatest: true
+    isLatest: true,
   },
   {
-    version: "v1.6.4",
-    build: "Build 18",
-    date: "May 02, 2026",
-    title: "Supply Chain & Stock Intelligence",
-    description: "Simpler stock management, bulk item editing, and automated reminders before popular items run out.",
+    version: "v1.8.5",
+    build: "Build 25",
+    date: "November 12, 2026",
+    title: "B2B Order & Payment Allocation Polish",
+    description:
+      "Improved how partial payments allocate against open orders and bills, with cleaner status badges and day-book filtering.",
     changes: [
-      { type: "Feature", text: "Low Stock Predictions: Helpful notifications that forecast when items will run out based on your recent sales." },
-      { type: "Improvement", text: "Bulk Item Updates: Edit prices and quantities for thousands of products at once with no screen freezing." },
-      { type: "Fix", text: "Fixed a display issue where negative stock counts did not highlight in red on dark mode." }
+      {
+        type: "Feature",
+        text: "Partial Payment Allocation: Match received or paid amounts cleanly against pending bills and track remaining dues.",
+      },
+      {
+        type: "Improvement",
+        text: "Day Book & Filter Speed: Faster date, party, and payment-mode filtering on large transaction histories.",
+      },
+      {
+        type: "Fix",
+        text: "Resolved an issue where recently settled invoices still showed stale pending amounts until refresh.",
+      },
     ],
-    isLatest: false
+    isLatest: false,
   },
   {
-    version: "v1.5.0",
-    build: "Build 12",
-    date: "March 10, 2026",
-    title: "The Global Ledger Expansion",
-    description: "Added automatic camera scanning for bills, support for international currencies, and general performance enhancements.",
+    version: "v1.8.4",
+    build: "Build 24",
+    date: "October 24, 2026",
+    title: "Inventory Alerts & Plan Feature Controls",
+    description:
+      "Added clearer low-stock indicators and refined plan-based feature access across billing, inventory, and payroll modules.",
     changes: [
-      { type: "Feature", text: "Bill Photo Scanner: Take a photo of an invoice to automatically convert items and amounts into digital records." },
-      { type: "Feature", text: "Global Currencies: Added native billing and conversions for EUR, GBP, and JPY alongside INR." },
-      { type: "Improvement", text: "App Speed Boost: Accelerated overall screen transitions and invoice PDF creation by 40%." },
-      { type: "Security", text: "Upgraded network connection protocols to secure TLS 1.3 standards." }
+      {
+        type: "Feature",
+        text: "Low-Stock Threshold Indicators: Spot items running low on stock directly from your inventory list.",
+      },
+      {
+        type: "Improvement",
+        text: "Cleaner Navigation & Tabs: Streamlined bottom and top navigation spacing for one-handed use on phones.",
+      },
+      {
+        type: "Fix",
+        text: "Fixed screen scroll reset when switching between ledger and report tabs.",
+      },
     ],
-    isLatest: false
-  }
+    isLatest: false,
+  },
+  {
+    version: "v1.8.3",
+    build: "Build 23",
+    date: "October 05, 2026",
+    title: "Staff Attendance & Payroll Workflow",
+    description:
+      "Streamlined daily staff attendance logging, advance tracking, and monthly salary calculation alongside business records.",
+    changes: [
+      {
+        type: "Feature",
+        text: "Daily Attendance & Advances: Record check-ins, leaves, and staff salary advances in one organized view.",
+      },
+      {
+        type: "Improvement",
+        text: "Readable Rupee Formatting: Standardized Indian Rupee formatting across summaries, bills, and reports.",
+      },
+      {
+        type: "Fix",
+        text: "Fixed a rare crash when opening employee records with empty optional notes.",
+      },
+    ],
+    isLatest: false,
+  },
+  {
+    version: "v1.8.2",
+    build: "Build 22",
+    date: "September 16, 2026",
+    title: "GST Tax Breakdown & Offline Resilience",
+    description:
+      "Improved CGST, SGST, and IGST calculation clarity and made local caching more resilient on patchy connections.",
+    changes: [
+      {
+        type: "Feature",
+        text: "Clear CGST / SGST / IGST Totals: Added itemized tax summaries for GST-enabled invoices and reports.",
+      },
+      {
+        type: "Improvement",
+        text: "Local Cache Reliability: Better handling of cached business data when switching between mobile data and Wi-Fi.",
+      },
+      {
+        type: "Security",
+        text: "Updated transport security settings for all API and cloud sync requests.",
+      },
+    ],
+    isLatest: false,
+  },
 ];
 
-// Helper for Material 3 tonal badges
-const BadgeIcon = ({ type, size = 13 }: { type: ChangeType, size?: number }) => {
+const BadgeIcon = ({
+  type,
+  size = 13,
+}: {
+  type: ChangeType;
+  size?: number;
+}) => {
   switch (type) {
-    case "Feature": return <Sparkles size={size} className="text-[#1A73E8]" />;
-    case "Improvement": return <Cpu size={size} className="text-[#1E8E3E]" />;
-    case "Fix": return <Bug size={size} className="text-[#E37400]" />;
-    case "Security": return <ShieldCheck size={size} className="text-[#D93025]" />;
-    default: return <Zap size={size} className="text-[#444746]" />;
+    case "Feature":
+      return <Sparkles size={size} className="text-[#1A73E8]" aria-hidden="true" />;
+    case "Improvement":
+      return <Cpu size={size} className="text-[#16A34A]" aria-hidden="true" />;
+    case "Fix":
+      return <Bug size={size} className="text-[#D97706]" aria-hidden="true" />;
+    case "Security":
+      return (
+        <ShieldCheck size={size} className="text-[#DC2626]" aria-hidden="true" />
+      );
+    default:
+      return <Zap size={size} className="text-[#475569]" aria-hidden="true" />;
   }
 };
 
 const getTagBadge = (type: ChangeType) => {
-  const styles = {
+  const styles: Record<ChangeType, string> = {
     Feature: "bg-[#E8F0FE] text-[#1967D2] border-[#D2E3FC]",
-    Improvement: "bg-[#E6F4EA] text-[#0D652D] border-[#CEEAD6]",
+    Improvement: "bg-[#E6F4EA] text-[#137333] border-[#CEEAD6]",
     Fix: "bg-[#FEF7E0] text-[#B06000] border-[#FEEFC3]",
-    Security: "bg-[#FCE8E6] text-[#C5221F] border-[#FAD2CF]"
-  }[type] || "bg-[#F1F3F4] text-[#444746] border-[#DADCE0]";
+    Security: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
+  };
 
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-medium border ${styles}`}>
-      <BadgeIcon type={type} /> {type === "Fix" ? "Bug Fix" : type}
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold ${styles[type]}`}
+    >
+      <BadgeIcon type={type} />
+      <span>{type === "Fix" ? "Bug Fix" : type}</span>
     </span>
   );
 };
 
 export default function UpdatesPage() {
+  const reduce = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState<ChangeType | "All">("All");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(releases[0].version);
   const [copiedVersion, setCopiedVersion] = useState<string | null>(null);
 
-  // Filter functionality
   const filteredReleases = useMemo(() => {
-    return releases.map(release => {
-      if (activeFilter === "All") return release;
-      const filteredChanges = release.changes.filter(item => item.type === activeFilter);
-      return filteredChanges.length > 0 ? { ...release, changes: filteredChanges } : null;
-    }).filter(Boolean) as Release[];
+    return releases
+      .map((release) => {
+        if (activeFilter === "All") return release;
+        const filteredChanges = release.changes.filter(
+          (item) => item.type === activeFilter
+        );
+        return filteredChanges.length > 0
+          ? { ...release, changes: filteredChanges }
+          : null;
+      })
+      .filter(Boolean) as Release[];
   }, [activeFilter]);
 
-  // Count occurrences for filter chips
   const filterCounts = useMemo(() => {
-    const counts = { All: releases.length, Feature: 0, Improvement: 0, Fix: 0, Security: 0 };
-    releases.forEach(r => {
-      r.changes.forEach(c => {
-        if (counts[c.type] !== undefined) counts[c.type]++;
+    const counts: Record<ChangeType | "All", number> = {
+      All: releases.length,
+      Feature: 0,
+      Improvement: 0,
+      Fix: 0,
+      Security: 0,
+    };
+    releases.forEach((r) => {
+      r.changes.forEach((c) => {
+        counts[c.type]++;
       });
     });
     return counts;
   }, []);
 
-  // Scroll Spy for sidebar
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -165,10 +264,10 @@ export default function UpdatesPage() {
           }
         });
       },
-      { rootMargin: "-20% 0px -70% 0px" } // Trigger when element hits top 20% of viewport
+      { rootMargin: "-20% 0px -70% 0px" }
     );
 
-    const elements = document.querySelectorAll('article[data-release-card]');
+    const elements = document.querySelectorAll("article[data-release-card]");
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
@@ -186,73 +285,117 @@ export default function UpdatesPage() {
     const url = `${window.location.origin}${window.location.pathname}#${version}`;
     navigator.clipboard.writeText(url).then(() => {
       setCopiedVersion(version);
-      setTimeout(() => setCopiedVersion(null), 2000);
+      window.setTimeout(() => setCopiedVersion(null), 2000);
     });
   };
 
-  const filters: ("All" | ChangeType)[] = ["All", "Feature", "Improvement", "Fix", "Security"];
+  const filters: ("All" | ChangeType)[] = [
+    "All",
+    "Feature",
+    "Improvement",
+    "Fix",
+    "Security",
+  ];
+
+  const updatesSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Aptro Release Notes & Changelog (Current v1.8.6)",
+    description:
+      "Release history for Aptro GST billing, inventory, ledger, and business management app, featuring current version v1.8.6 and incremental releases.",
+  };
 
   return (
-    <main className={`min-h-screen pt-20 pb-32 bg-[#F8F9FA] text-[#202124] font-sans selection:bg-[#D3E3FD] selection:text-[#041E49] relative overflow-hidden ${jakarta.className}`}>
-      
-      {/* Background Graphic element */}
-      <div className="absolute top-0 left-0 right-0 h-[400px] bg-gradient-to-b from-[#E8F0FE]/50 to-transparent pointer-events-none -z-10" />
-      <div className="absolute top-0 left-0 right-0 h-full w-full bg-[radial-gradient(#DADCE0_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none -z-10" />
-      
-      <div className="max-w-[1200px] mx-auto px-6 relative z-10">
-        
+    <main className="relative min-h-screen overflow-x-clip bg-[#FAFBFD] pb-28 pt-24 text-[#0F172A] selection:bg-[#D3E3FD] selection:text-[#041E49] lg:pt-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(updatesSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      {/* Ambient Backdrop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div
+          className="absolute inset-0 opacity-[0.3]"
+          style={{
+            backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="absolute left-1/2 top-12 h-[320px] w-[680px] -translate-x-1/2 rounded-full bg-[#1A73E8]/[0.05] blur-[110px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         {/* --- Header Section --- */}
-        <motion.div 
-          variants={staggerContainer}
-          initial="hidden"
+        <motion.header
+          variants={reduce ? undefined : staggerContainer}
+          initial={reduce ? false : "hidden"}
           animate="show"
-          className="max-w-3xl mb-14 mt-8"
+          className="mb-12 max-w-3xl"
         >
-          <motion.div 
-            variants={fadeUpItem}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white text-[#1967D2] text-[13px] font-semibold border border-[#D2E3FC] shadow-sm mb-6"
+          <motion.div
+            variants={reduce ? undefined : fadeUpItem}
+            className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D2E3FC] bg-white px-4 py-1.5 text-[13px] font-semibold text-[#1967D2] shadow-2xs"
           >
-            <Rocket size={16} className="text-[#1A73E8]" /> Aptro Changelog
+            <Rocket size={15} className="text-[#1A73E8]" aria-hidden="true" />
+            <span>Aptro Changelog · Current Version v1.8.6</span>
           </motion.div>
-          
-          <motion.h1 
-            variants={fadeUpItem}
-            className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-5 leading-[1.15] text-[#1F1F1F]"
+
+          <motion.h1
+            variants={reduce ? undefined : fadeUpItem}
+            className="mb-4 text-4xl font-semibold leading-[1.12] tracking-[-0.025em] text-[#0F172A] sm:text-5xl lg:text-[54px]"
           >
-            Release notes &amp; <br />
-            <span className="text-[#1A73E8]">system updates.</span>
+            Release notes &amp;{" "}
+            <span className="bg-gradient-to-r from-[#1A73E8] to-[#0D9488] bg-clip-text text-transparent">
+              version updates
+            </span>
           </motion.h1>
-          
-          <motion.p 
-            variants={fadeUpItem}
-            className="text-[17px] md:text-[18px] text-[#5F6368] leading-relaxed max-w-2xl"
+
+          <motion.p
+            variants={reduce ? undefined : fadeUpItem}
+            className="max-w-2xl text-[16px] leading-[1.68] text-[#475569] sm:text-[18px]"
           >
-            A transparent timeline of feature expansions, UX improvements, and security upgrades added to Aptro to keep your business running smoothly.
+            Currently on <strong>v1.8.6</strong>. Track every{" "}
+            <strong>+1</strong> release across GST billing, inventory, party
+            ledgers, and performance improvements.
           </motion.p>
-        </motion.div>
+        </motion.header>
 
         {/* --- Interactive Filter Chips --- */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none sticky top-[72px] bg-[#F8F9FA]/90 backdrop-blur-md z-20 pt-4 -mt-4 border-b border-[#DADCE0]/50 lg:border-none lg:static lg:bg-transparent lg:backdrop-blur-none lg:pt-0 lg:mt-0">
-          <span className="text-[13px] font-semibold uppercase tracking-wider text-[#5F6368] mr-2 shrink-0">Filter:</span>
+        <div
+          role="group"
+          aria-label="Filter changelog items by type"
+          className="sticky top-16 z-20 -mx-4 mb-10 flex items-center gap-2 overflow-x-auto border-y border-[#E2E8F0]/80 bg-[#FAFBFD]/95 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-2xl sm:border sm:px-4 lg:static lg:mx-0 lg:border-none lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none"
+        >
+          <span className="mr-1 shrink-0 text-[12px] font-bold uppercase tracking-wider text-[#64748B]">
+            Filter:
+          </span>
           {filters.map((filter) => {
             const isSelected = activeFilter === filter;
             const count = filterCounts[filter];
-            
-            // Don't render filter if no items exist (except All)
             if (filter !== "All" && count === 0) return null;
 
             return (
               <button
                 key={filter}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-2 rounded-full text-[14px] font-medium transition-all shrink-0 flex items-center gap-2 ${
+                className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] ${
                   isSelected
-                    ? "bg-[#041E49] text-white shadow-md shadow-blue-900/10"
-                    : "bg-white text-[#444746] border border-[#DADCE0] hover:bg-[#F1F3F4] hover:text-[#1F1F1F]"
+                    ? "bg-[#1A73E8] text-white shadow-[0_6px_16px_-4px_rgba(26,115,232,0.45)]"
+                    : "border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]"
                 }`}
               >
-                {filter === "All" ? "All Updates" : filter}
-                <span className={`text-[12px] px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-[#F1F3F4] text-[#5F6368]'}`}>
+                <span>{filter === "All" ? "All Updates" : filter}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                    isSelected
+                      ? "bg-white/20 text-white"
+                      : "bg-[#F1F5F9] text-[#64748B]"
+                  }`}
+                >
                   {count}
                 </span>
               </button>
@@ -261,18 +404,23 @@ export default function UpdatesPage() {
         </div>
 
         {/* --- Core Content Grid Layout --- */}
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Quick Version Jump (Sticky) */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-32">
-            <div className="p-6 rounded-[24px] bg-white border border-[#DADCE0] shadow-sm">
-              <h3 className="text-[12px] font-bold uppercase tracking-wider text-[#5F6368] mb-4 pl-3">
-                Timeline
-              </h3>
-              <nav className="flex flex-col relative">
-                {/* Timeline vertical line indicator */}
-                <div className="absolute left-[11px] top-4 bottom-4 w-[2px] bg-[#F1F3F4] -z-10" />
-                
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          {/* Left Column: Sticky Version Jump */}
+          <aside
+            aria-label="Version timeline navigation"
+            className="hidden lg:sticky lg:top-28 lg:col-span-3 lg:block"
+          >
+            <div className="rounded-[24px] border border-[#E2E8F0] bg-white p-5 shadow-2xs">
+              <div className="mb-3 flex items-center justify-between px-2">
+                <h2 className="text-[12px] font-bold uppercase tracking-wider text-[#64748B]">
+                  Versions (+1)
+                </h2>
+                <span className="rounded-md bg-[#E6F4EA] px-2 py-0.5 text-[11px] font-semibold text-[#137333]">
+                  v1.8.6 Live
+                </span>
+              </div>
+
+              <nav className="relative flex flex-col gap-1">
                 {releases.map((r) => {
                   const isActive = activeSection === r.version;
                   return (
@@ -280,27 +428,29 @@ export default function UpdatesPage() {
                       key={r.version}
                       href={`#${r.version}`}
                       onClick={() => setActiveSection(r.version)}
-                      className={`flex items-start gap-4 py-3 px-3 rounded-[12px] transition-all group ${
-                        isActive ? "bg-[#E8F0FE]" : "hover:bg-[#F8F9FA]"
+                      className={`flex items-start gap-3 rounded-xl px-3 py-2.5 transition-all ${
+                        isActive
+                          ? "bg-[#E8F0FE] text-[#1967D2] ring-1 ring-[#D2E3FC]"
+                          : "text-[#334155] hover:bg-[#F8FAFC]"
                       }`}
                     >
-                      <div className={`mt-1.5 w-2 h-2 rounded-full ring-4 shrink-0 transition-colors ${
-                        isActive ? "bg-[#1A73E8] ring-[#D3E3FD]" : "bg-[#DADCE0] ring-white group-hover:bg-[#BDC1C6]"
-                      }`} />
+                      <span
+                        className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                          isActive ? "bg-[#1A73E8]" : "bg-[#CBD5E1]"
+                        }`}
+                      />
                       <div className="flex flex-col">
                         <div className="flex items-center gap-2">
-                          <span className={`text-[14px] font-semibold transition-colors ${
-                            isActive ? "text-[#174EA6]" : "text-[#3C4043] group-hover:text-[#1A73E8]"
-                          }`}>
+                          <span className="text-[14px] font-semibold">
                             {r.version}
                           </span>
                           {r.isLatest && (
-                            <span className="text-[10px] uppercase font-bold tracking-wider text-[#1967D2] bg-[#D3E3FD] px-1.5 py-0.5 rounded-sm">
-                              Latest
+                            <span className="rounded-md bg-[#1A73E8] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                              Current
                             </span>
                           )}
                         </div>
-                        <span className={`text-[12px] mt-0.5 ${isActive ? "text-[#1967D2]/80" : "text-[#5F6368]"}`}>
+                        <span className="mt-0.5 text-[12px] text-[#64748B]">
                           {r.date}
                         </span>
                       </div>
@@ -311,27 +461,32 @@ export default function UpdatesPage() {
             </div>
           </aside>
 
-          {/* Right Column: Timeline Cards */}
-          <div className="lg:col-span-9 space-y-8">
+          {/* Right Column: Release Cards */}
+          <div className="space-y-7 lg:col-span-9">
             <AnimatePresence mode="popLayout">
               {filteredReleases.length === 0 ? (
-                <motion.div 
-                  initial={{ opacity: 0, scale: 0.98 }} 
-                  animate={{ opacity: 1, scale: 1 }} 
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: materialEasing }}
-                  className="p-16 text-center border border-[#DADCE0] rounded-[24px] bg-white flex flex-col items-center shadow-sm"
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reduce ? undefined : { opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.25, ease: materialEasing }}
+                  className="flex flex-col items-center rounded-[28px] border border-[#E2E8F0] bg-white p-14 text-center shadow-2xs"
                 >
-                  <div className="w-16 h-16 bg-[#F1F3F4] text-[#80868B] rounded-full flex items-center justify-center mb-4">
-                    <Rocket size={24} />
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F1F5F9] text-[#64748B]">
+                    <Rocket size={24} aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-medium text-[#1F1F1F] mb-2">No matching updates</h3>
-                  <p className="text-[15px] text-[#5F6368] mb-6">We haven't released any updates matching this specific filter yet.</p>
-                  <button 
+                  <h2 className="mb-2 text-xl font-semibold text-[#0F172A]">
+                    No matching updates
+                  </h2>
+                  <p className="mb-6 text-[15px] text-[#475569]">
+                    No release notes match this filter right now.
+                  </p>
+                  <button
+                    type="button"
                     onClick={() => setActiveFilter("All")}
-                    className="px-6 py-2.5 text-[14px] font-medium text-white bg-[#1A73E8] rounded-full hover:bg-[#1557B0] transition-colors shadow-sm"
+                    className="rounded-full bg-[#1A73E8] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#1557B0]"
                   >
-                    Clear Filters
+                    Show All Updates
                   </button>
                 </motion.div>
               ) : (
@@ -340,80 +495,95 @@ export default function UpdatesPage() {
                     layout
                     id={release.version}
                     data-release-card
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={reduce ? false : { opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.4, ease: materialEasing }}
+                    exit={reduce ? undefined : { opacity: 0, y: -12 }}
+                    transition={{ duration: 0.35, ease: materialEasing }}
                     key={release.version}
-                    className={`p-6 sm:p-8 md:p-10 rounded-[24px] bg-white border transition-all duration-300 scroll-mt-32 relative group overflow-hidden ${
-                      release.isLatest 
-                        ? "border-[#1A73E8]/30 shadow-md shadow-blue-900/5 ring-1 ring-[#1A73E8]/10" 
-                        : "border-[#DADCE0] hover:border-[#BDC1C6] hover:shadow-md"
+                    className={`relative scroll-mt-28 overflow-hidden rounded-[28px] border bg-white p-6 transition-all sm:p-8 md:p-10 ${
+                      release.isLatest
+                        ? "border-[#93C5FD] shadow-[0_14px_36px_-12px_rgba(26,115,232,0.14)] ring-2 ring-[#E8F0FE]"
+                        : "border-[#E2E8F0] shadow-2xs hover:border-[#CBD5E1] hover:shadow-md"
                     }`}
                   >
-                    {/* Latest Release Subtle Background Gradient */}
-                    {release.isLatest && (
-                      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#E8F0FE] to-transparent opacity-50 pointer-events-none rounded-bl-full" />
-                    )}
-
-                    {/* Header Details */}
-                    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8EAED] pb-6 mb-6 relative">
-                      <div className="flex items-center gap-3">
-                        <span className={`text-[15px] font-semibold px-4 py-1.5 rounded-full ${
-                          release.isLatest ? "bg-[#1A73E8] text-white" : "bg-[#F1F3F4] text-[#1F1F1F]"
-                        }`}>
+                    {/* Header Row */}
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#F1F5F9] pb-5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span
+                          className={`rounded-full px-4 py-1.5 text-[14.5px] font-semibold ${
+                            release.isLatest
+                              ? "bg-[#1A73E8] text-white"
+                              : "bg-[#F1F5F9] text-[#0F172A]"
+                          }`}
+                        >
                           {release.version}
                         </span>
-                        <span className="text-[14px] text-[#5F6368] font-mono bg-[#F8F9FA] px-2 py-1 rounded-md border border-[#E8EAED]">
+                        {release.isLatest && (
+                          <span className="rounded-full bg-[#E6F4EA] px-3 py-1 text-[11.5px] font-semibold text-[#137333]">
+                            Current Release
+                          </span>
+                        )}
+                        <span className="rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-2.5 py-1 font-mono text-[12.5px] text-[#475569]">
                           {release.build}
                         </span>
                       </div>
-                      
-                      <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-2 text-[14px] text-[#5F6368] font-medium">
-                          <Calendar size={16} className="text-[#80868B]" />
-                          <time dateTime={new Date(release.date).toISOString()}>{release.date}</time>
+
+                      <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1.5 text-[13.5px] font-medium text-[#64748B]">
+                          <Calendar size={15} aria-hidden="true" />
+                          <time dateTime={new Date(release.date).toISOString()}>
+                            {release.date}
+                          </time>
                         </div>
-                        {/* Copy Link Button */}
-                        <button 
+
+                        <button
+                          type="button"
                           onClick={() => copyLink(release.version)}
-                          className="p-2 rounded-full hover:bg-[#F1F3F4] text-[#5F6368] hover:text-[#1A73E8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1A73E8]"
-                          aria-label={`Copy link to version ${release.version}`}
+                          className="rounded-full border border-[#E2E8F0] bg-[#FAFBFD] p-2 text-[#475569] transition-colors hover:border-[#1A73E8] hover:text-[#1A73E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                          aria-label={`Copy direct link to ${release.version}`}
                           title="Copy direct link"
                         >
-                          {copiedVersion === release.version ? <Check size={18} className="text-[#1E8E3E]" /> : <LinkIcon size={18} />}
+                          {copiedVersion === release.version ? (
+                            <Check
+                              size={16}
+                              className="text-[#16A34A]"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <LinkIcon size={16} aria-hidden="true" />
+                          )}
                         </button>
                       </div>
                     </div>
 
-                    {/* Title & Overview */}
-                    <div className="relative">
-                      <h2 className="text-2xl md:text-3xl font-medium text-[#1F1F1F] mb-3">
+                    {/* Title, Description & Changes */}
+                    <div>
+                      <h2 className="mb-2.5 text-2xl font-semibold tracking-tight text-[#0F172A] md:text-[28px]">
                         {release.title}
                       </h2>
-                      <p className="text-[16px] text-[#444746] leading-relaxed mb-8 max-w-3xl">
+                      <p className="mb-7 max-w-3xl text-[15.5px] leading-[1.65] text-[#475569]">
                         {release.description}
                       </p>
 
-                      {/* Change Items List */}
                       <div className="space-y-3">
                         {release.changes.map((change, i) => (
-                          <div 
-                            key={i} 
-                            className="flex items-start gap-4 p-4 rounded-[16px] bg-[#F8F9FA] border border-transparent hover:border-[#DADCE0] hover:bg-white transition-all group/item"
+                          <div
+                            key={i}
+                            className="flex flex-col gap-2.5 rounded-2xl border border-[#F1F5F9] bg-[#FAFBFD] p-4 transition-colors hover:border-[#E2E8F0] hover:bg-white sm:flex-row sm:items-start sm:gap-4"
                           >
-                            <div className="shrink-0 mt-0.5">
+                            <div className="shrink-0">
                               {getTagBadge(change.type)}
                             </div>
-                            <p className="text-[15px] text-[#202124] leading-relaxed pt-0.5">
-                              {/* Split text to bold the prefix if it has a colon */}
+                            <p className="text-[14.5px] leading-[1.6] text-[#334155]">
                               {change.text.includes(":") ? (
                                 <>
-                                  <span className="font-semibold text-[#1F1F1F]">
+                                  <span className="font-semibold text-[#0F172A]">
                                     {change.text.split(":")[0]}:
                                   </span>
-                                  {change.text.substring(change.text.indexOf(":") + 1)}
+                                  {change.text.substring(
+                                    change.text.indexOf(":") + 1
+                                  )}
                                 </>
                               ) : (
                                 change.text
@@ -430,67 +600,83 @@ export default function UpdatesPage() {
           </div>
         </div>
 
-        {/* --- Clean Google-Style Newsletter / Notice Section --- */}
-        <section className="mt-24 w-full">
-          <motion.div 
-            initial={{ opacity: 0, y: 16 }}
+        {/* --- Release Subscription Banner --- */}
+        <section aria-labelledby="subscribe-heading" className="mt-24 w-full">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, ease: materialEasing }}
-            className="p-8 md:p-12 rounded-[24px] bg-[#041E49] text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden"
+            transition={{ duration: 0.48, ease: materialEasing }}
+            className="relative isolate flex flex-col items-center justify-between gap-8 overflow-hidden rounded-[32px] bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#1A73E8] p-8 text-white shadow-[0_24px_60px_-15px_rgba(26,115,232,0.32)] md:flex-row md:p-12"
           >
-            {/* Background design elements for footer */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-purple-500 rounded-full blur-3xl opacity-20 -ml-10 -mb-10 pointer-events-none" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-[#38BDF8]/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-72 w-72 rounded-full bg-[#34D399]/15 blur-3xl"
+            />
 
-            <div className="max-w-xl relative z-10">
-              <div className="w-12 h-12 rounded-full bg-white/10 text-blue-200 flex items-center justify-center mb-5 backdrop-blur-sm border border-white/10">
-                <Mail size={22} />
+            <div className="relative z-10 max-w-xl">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[#BAE6FD] backdrop-blur-sm">
+                <Mail size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-2xl md:text-3xl font-medium text-white mb-3 tracking-tight">
-                Stay updated on new features
-              </h3>
-              <p className="text-[16px] text-blue-100/80 leading-relaxed">
-                Receive release notes directly in your inbox when important improvements, bug fixes, and new tools are published.
+              <h2
+                id="subscribe-heading"
+                className="mb-2.5 text-2xl font-semibold tracking-tight text-white md:text-3xl"
+              >
+                Get notified on every +1 release
+              </h2>
+              <p className="text-[15.5px] leading-[1.65] text-white/85">
+                Receive release notes when new billing tools, ledger upgrades,
+                and fixes ship after v1.8.6.
               </p>
             </div>
-            
-            <div className="w-full md:w-auto min-w-[320px] max-w-md relative z-10">
+
+            <div className="relative z-10 w-full max-w-md md:w-auto md:min-w-[340px]">
               {subscribed ? (
-                <motion.div 
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-3 p-5 rounded-[16px] bg-[#1E8E3E]/20 text-[#81C995] text-[15px] font-medium border border-[#1E8E3E]/30 backdrop-blur-sm"
-                >
-                  <CheckCircle2 size={24} className="text-[#81C995] shrink-0" />
-                  <span>You're officially subscribed to updates!</span>
-                </motion.div>
+                <div className="flex items-center gap-3 rounded-2xl border border-[#86EFAC]/30 bg-[#16A34A]/20 p-4 text-[14.5px] font-medium text-[#DCFCE7] backdrop-blur-sm">
+                  <CheckCircle2
+                    size={22}
+                    className="shrink-0 text-[#86EFAC]"
+                    aria-hidden="true"
+                  />
+                  <span>You&apos;re subscribed to Aptro release updates.</span>
+                </div>
               ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
-                  <input 
-                    type="email" 
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex flex-col gap-3 sm:flex-row"
+                >
+                  <input
+                    type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your work email" 
-                    className="flex-1 px-5 py-3.5 rounded-full bg-white/10 border border-white/20 text-[15px] text-white placeholder:text-blue-200/50 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 focus:bg-white/20 transition-all backdrop-blur-sm"
+                    placeholder="Enter your business email"
+                    aria-label="Business email for release updates"
+                    className="flex-1 rounded-full border border-white/25 bg-white/10 px-5 py-3.5 text-[14.5px] text-white placeholder:text-white/60 backdrop-blur-sm transition-all focus:border-white focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
                   />
-                  <button 
-                    type="submit" 
-                    className="px-8 py-3.5 bg-white text-[#041E49] hover:bg-blue-50 rounded-full font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#041E49] shrink-0 shadow-lg"
+                  <button
+                    type="submit"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[14.5px] font-semibold text-[#0F172A] shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
                   >
-                    Subscribe 
-                    <ArrowRight size={18} />
+                    <span>Subscribe</span>
+                    <ArrowRight
+                      size={17}
+                      className="text-[#1A73E8]"
+                      aria-hidden="true"
+                    />
                   </button>
                 </form>
               )}
-              <p className="text-[12px] text-blue-200/60 text-center sm:text-left mt-4 pl-2">
-                We only send emails for major platform releases. No spam.
+              <p className="mt-3.5 pl-2 text-center text-[12px] text-white/70 sm:text-left">
+                Major release notes only. No spam.
               </p>
             </div>
           </motion.div>
         </section>
-
       </div>
     </main>
   );

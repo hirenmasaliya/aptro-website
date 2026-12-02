@@ -1,29 +1,49 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { 
+import {
   ArrowUpRight,
-  Download
-} from "lucide-react"; 
-import { Plus_Jakarta_Sans } from "next/font/google";
+  Download,
+  ExternalLink,
+  Mail,
+  MapPin,
+  Star,
+} from "lucide-react";
 
-// 1. Font Initialized
-const jakarta = Plus_Jakarta_Sans({ 
-  subsets: ["latin"],
-  display: "swap",
-});
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.hirenmasaliya.aptro";
 
-// Custom SVG Icons
 const XIcon = ({ size = 18 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d="M4 4l16 16" />
     <path d="M4 20L20 4" />
   </svg>
 );
 
 const InstagramIcon = ({ size = 18 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -31,106 +51,239 @@ const InstagramIcon = ({ size = 18 }: { size?: number }) => (
 );
 
 const LinkedinIcon = ({ size = 18 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect width="4" height="12" x="2" y="9" />
     <circle cx="4" cy="4" r="2" />
   </svg>
 );
 
+const PRODUCT_LINKS = [
+  { label: "Features", href: "/features" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Free GST Invoice Tool", href: "/free-gst-invoice-generator" },
+  { label: "Download Android App", href: "/download" },
+];
+
+const GROWTH_LINKS = [
+  { label: "Partner Program", href: "/join" },
+  { label: "Resources & Guides", href: "/resources" },
+  { label: "Documentation", href: "/docs" },
+  { label: "Product Releases", href: "/updates" },
+];
+
+const COMPANY_LINKS = [
+  { label: "About Aptro", href: "/about" },
+  { label: "Book Demo & Support", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+];
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className={`bg-[#F8F9FA] text-[#444746] pt-16 pb-8 border-t border-[#DADCE0] ${jakarta.className}`}>
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
-        
-        {/* Top Grid Area */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-8 mb-16">
-          
-          {/* Brand Column (Wider) */}
-          <div className="col-span-1 lg:col-span-2 pr-0 lg:pr-8">
-            <Link href="/" className="flex items-center gap-2.5 mb-5 group w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] rounded-lg pr-2">
-              <div className="relative w-8 h-8 flex-shrink-0">
+    <footer className="border-t border-[#E2E8F0] bg-[#FAFBFD] pt-16 pb-24 text-[#475569] md:pb-10">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4 lg:pr-6">
+            <Link
+              href="/"
+              className="group mb-4 inline-flex w-fit items-center gap-2.5 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+              aria-label="Aptro Home"
+            >
+              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-2xs transition-transform duration-200 group-hover:scale-105">
                 <Image
                   src="/aptro_logo.png"
                   alt="Aptro Logo"
                   width={32}
                   height={32}
-                  className="object-contain w-full h-full"
+                  className="h-full w-full object-contain"
                 />
               </div>
-              <span className="font-medium text-[20px] tracking-tight text-[#1F1F1F]">
+              <span className="text-[20px] font-semibold tracking-tight text-[#0F172A]">
                 Aptro
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#E8F0FE] text-[#1967D2] ml-1">
-                OS
+              <span className="rounded-md bg-[#E8F0FE] px-2 py-0.5 text-[11px] font-semibold text-[#1967D2]">
+                GST &amp; SME
               </span>
             </Link>
-            <p className="text-[14px] leading-relaxed text-[#5F6368] mb-6 max-w-sm">
-              Next-generation business architecture. Precision-engineered to streamline global operations and empower modern entrepreneurs.
+
+            <p className="mb-5 max-w-sm text-[14px] leading-[1.65] text-[#475569]">
+              GST billing, inventory tracking, B2B orders, digital khata, and
+              staff management built for Indian small businesses, wholesalers,
+              and retailers.
             </p>
-            
-            {/* Primary CTA in Footer */}
-            <Link 
-              href="/download" 
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#1A73E8] text-white text-[14px] font-medium rounded-full hover:bg-[#1557B0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus-visible:ring-offset-2"
-            >
-              <Download size={18} />
-              Download App
-            </Link>
+
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-[#0F172A] shadow-2xs">
+              <Star
+                size={14}
+                className="fill-[#F59E0B] text-[#F59E0B]"
+                aria-hidden="true"
+              />
+              <span className="font-semibold">4.9</span>
+              <span className="text-[#64748B]">· Free on Google Play</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/download"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1A73E8] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_-4px_rgba(26,115,232,0.45)] transition-all hover:bg-[#1557B0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus-visible:ring-offset-2"
+              >
+                <Download size={16} aria-hidden="true" />
+                <span>Get Aptro App</span>
+              </Link>
+
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#0F172A] transition-colors hover:border-[#1A73E8] hover:text-[#1A73E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+              >
+                <span>Google Play</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          {/* Links: Product */}
-          <div className="flex flex-col">
-            <h4 className="text-[14px] font-medium text-[#1F1F1F] mb-5">Infrastructure</h4>
-            <ul className="space-y-4 text-[14px]">
-              <li><Link href="/features" className="hover:text-[#1A73E8] transition-colors block">Features</Link></li>
-              <li><Link href="/pricing" className="hover:text-[#1A73E8] transition-colors block">Pricing</Link></li>
-              <li><Link href="/docs" className="hover:text-[#1A73E8] transition-colors block">Docs</Link></li>
-              <li>
-                <Link href="/download" className="hover:text-[#1A73E8] transition-colors flex items-center gap-1.5 group w-fit">
-                  App Store 
-                  <ArrowUpRight size={16} className="text-[#5F6368] group-hover:text-[#1A73E8] transition-colors" />
-                </Link>
-              </li>
-              <li><Link href="/updates" className="hover:text-[#1A73E8] transition-colors block">Releases</Link></li>
+          <nav aria-label="Product links" className="flex flex-col lg:col-span-2">
+            <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-wider text-[#0F172A]">
+              Product
+            </h3>
+            <ul className="m-0 list-none space-y-3 p-0 text-[14px]">
+              {PRODUCT_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1 text-[#475569] transition-colors hover:text-[#1A73E8]"
+                  >
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Links: Corporate */}
-          <div className="flex flex-col">
-            <h4 className="text-[14px] font-medium text-[#1F1F1F] mb-5">Corporate</h4>
-            <ul className="space-y-4 text-[14px]">
-              <li><Link href="/about" className="hover:text-[#1A73E8] transition-colors block">About</Link></li>
-              <li><Link href="/contact" className="hover:text-[#1A73E8] transition-colors block">Support</Link></li>
-              <li><Link href="/privacy" className="hover:text-[#1A73E8] transition-colors block">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-[#1A73E8] transition-colors block">Terms of Service</Link></li>
+          <nav
+            aria-label="Resources and partner links"
+            className="flex flex-col lg:col-span-2"
+          >
+            <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-wider text-[#0F172A]">
+              Explore
+            </h3>
+            <ul className="m-0 list-none space-y-3 p-0 text-[14px]">
+              {GROWTH_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1 text-[#475569] transition-colors hover:text-[#1A73E8]"
+                  >
+                    <span>{item.label}</span>
+                    {item.href === "/join" && (
+                      <ArrowUpRight
+                        size={14}
+                        className="text-[#94A3B8]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Links: Connect */}
-          <div className="flex flex-col lg:col-span-2 lg:pl-8">
-            <h4 className="text-[14px] font-medium text-[#1F1F1F] mb-5">Network</h4>
-            <div className="space-y-6">
+          <nav
+            aria-label="Company and legal links"
+            className="flex flex-col lg:col-span-2"
+          >
+            <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-wider text-[#0F172A]">
+              Company
+            </h3>
+            <ul className="m-0 list-none space-y-3 p-0 text-[14px]">
+              {COMPANY_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#475569] transition-colors hover:text-[#1A73E8]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex flex-col lg:col-span-2">
+            <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-wider text-[#0F172A]">
+              Connect
+            </h3>
+
+            <div className="space-y-4 text-[13.5px]">
               <div>
-                <p className="text-[13px] text-[#5F6368] mb-1">Email us at</p>
-                <a href="mailto:aptrosuppor@gmail.com" className="block text-[14px] font-medium text-[#1A73E8] hover:underline hover:text-[#1557B0] transition-colors w-fit">
+                <p className="mb-1 flex items-center gap-1.5 text-[12px] text-[#64748B]">
+                  <Mail size={13} aria-hidden="true" />
+                  <span>Support email</span>
+                </p>
+                <a
+                  href="mailto:aptrosuppor@gmail.com"
+                  className="break-all font-semibold text-[#1A73E8] transition-colors hover:text-[#1557B0] hover:underline"
+                >
                   aptrosuppor@gmail.com
                 </a>
               </div>
-              
+
               <div>
-                <p className="text-[13px] text-[#5F6368] mb-3">Follow our journey</p>
-                <div className="flex gap-3">
-                  <a href="https://x.com/aptro_app" target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center bg-white border border-[#DADCE0] rounded-full text-[#5F6368] hover:bg-[#F1F3F4] hover:text-[#1F1F1F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]">
-                    <XIcon size={18} />
+                <p className="mb-1 flex items-center gap-1.5 text-[12px] text-[#64748B]">
+                  <MapPin size={13} aria-hidden="true" />
+                  <span>Base</span>
+                </p>
+                <p className="font-medium text-[#0F172A]">
+                  Jetpur, Gujarat, India
+                </p>
+              </div>
+
+              <div>
+                <p className="mb-2.5 text-[12px] text-[#64748B]">
+                  Official channels
+                </p>
+                <div className="flex gap-2.5">
+                  <a
+                    href="https://x.com/aptro_app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Aptro on X"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] shadow-2xs transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F5F9] hover:text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                  >
+                    <XIcon size={17} />
                   </a>
-                  <a href="https://instagram.com/aptroapp" target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center bg-white border border-[#DADCE0] rounded-full text-[#5F6368] hover:bg-[#FCE8E6] hover:text-[#D93025] hover:border-[#FAD2CF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]">
-                    <InstagramIcon size={18} />
+                  <a
+                    href="https://instagram.com/aptroapp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Aptro on Instagram"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] shadow-2xs transition-colors hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#DC2626] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                  >
+                    <InstagramIcon size={17} />
                   </a>
-                  <a href="https://linkedin.com/company/aptro" target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center bg-white border border-[#DADCE0] rounded-full text-[#5F6368] hover:bg-[#E8F0FE] hover:text-[#1A73E8] hover:border-[#D2E3FC] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]">
-                    <LinkedinIcon size={18} />
+                  <a
+                    href="https://linkedin.com/company/aptro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Aptro on LinkedIn"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] shadow-2xs transition-colors hover:border-[#BFDBFE] hover:bg-[#EFF6FF] hover:text-[#1A73E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                  >
+                    <LinkedinIcon size={17} />
                   </a>
                 </div>
               </div>
@@ -138,11 +291,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Metadata Bar */}
-        <div className="pt-6 border-t border-[#DADCE0] flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] text-[#5F6368]">
-          <div className="flex items-center gap-4">
-            <p>© {currentYear} Aptro Technologies. All rights reserved.</p>
-          </div>
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#E2E8F0] pt-6 text-[12.5px] text-[#64748B] sm:flex-row">
+          <p>© {currentYear} Aptro. All rights reserved.</p>
+          <p>GST Billing, Inventory &amp; Business Management for India</p>
         </div>
       </div>
     </footer>

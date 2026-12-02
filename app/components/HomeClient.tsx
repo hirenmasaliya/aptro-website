@@ -12,7 +12,6 @@ import {
   FileText,
   Package,
   Receipt,
-  Smartphone,
   Store,
   Users,
   Warehouse,
@@ -23,6 +22,11 @@ import {
   Sparkles,
   ShieldCheck,
   PlayCircle,
+  Star,
+  Quote,
+  Download,
+  Printer,
+  Share2,
 } from "lucide-react";
 import Features from "./Features";
 import Hero from "./Hero";
@@ -40,6 +44,21 @@ const rise: Variants = {
 };
 
 /* ───────────── Content ───────────── */
+
+const AIO_FACTS = [
+  {
+    q: "What does Aptro do for Indian small businesses?",
+    a: "Aptro combines GST and non-GST invoicing, real-time inventory tracking, B2B orders, digital khata (udhar), and staff attendance & payroll in one app across Android and web.",
+  },
+  {
+    q: "Which businesses use Aptro?",
+    a: "Wholesalers, distributors, retail shops, kirana stores, textile/apparel traders, service agencies, and freelancers managing daily billing and stock.",
+  },
+  {
+    q: "Can I create a GST invoice without signing up first?",
+    a: "Yes. Aptro offers a free browser-based GST invoice generator with CGST, SGST, and IGST calculation and printable/PDF output.",
+  },
+];
 
 const SHOWCASE = [
   {
@@ -133,10 +152,34 @@ const APTRO_WAY = [
   "Clean, Tally-style ledger & GST reports ready to share with your CA",
 ];
 
+const REVIEWS = [
+  {
+    name: "Rajeshbhai Patel",
+    business: "Shreeji Textile & Saree Traders, Surat",
+    badge: "B2B Wholesale",
+    quote:
+      "Earlier we used two separate registers for party udhar and stock. With Aptro, generating a GST bill updates stock and sends a WhatsApp PDF to our buyers in 15 seconds.",
+  },
+  {
+    name: "Neha Deshmukh",
+    business: "Sai Kirana & General Mart, Pune",
+    badge: "Retail Store",
+    quote:
+      "The low-stock alerts and daily cash summary save me an hour every night. Even my counter staff learned how to make barcode bills on day one.",
+  },
+  {
+    name: "Mehul Shah",
+    business: "Apex Hardware & Electricals, Rajkot",
+    badge: "Distributor",
+    quote:
+      "My CA loves the clean GSTR-1 and Tally-style party ledger exports. Payment reminders on WhatsApp alone helped us recover overdue dues much faster.",
+  },
+];
+
 const FAQS = [
   {
     q: "What is Aptro?",
-    a: "Aptro is an all-in-one GST billing, inventory, digital khata, and staff management app built for Indian small businesses, wholesalers, retailers, and service providers across Android, iOS, and Web.",
+    a: "Aptro is an all-in-one GST billing, inventory, digital khata, and staff management app built for Indian small businesses, wholesalers, retailers, and service providers across Android and Web.",
   },
   {
     q: "Can I create both GST and non-GST invoices?",
@@ -227,16 +270,18 @@ export default function HomeClient() {
     return () => io.disconnect();
   }, []);
 
-  // Structured Data for GEO/GSO & AIO (FAQPage + HowTo)
+  // Structured Data for SEO, AIO & GSO (WebPage + HowTo + FAQPage)
   const structuredData = [
     {
       "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
+      "@type": "WebPage",
+      "@id": "https://aptro.vercel.app/#webpage",
+      url: "https://aptro.vercel.app",
+      name: "Best GST Billing App for Small Businesses | Aptro",
+      description:
+        "Aptro helps Indian small businesses create GST invoices, manage inventory, track B2B orders, monitor digital khata dues, and run staff payroll.",
+      isPartOf: { "@id": "https://aptro.vercel.app/#website" },
+      about: { "@id": "https://aptro.vercel.app/#software" },
     },
     {
       "@context": "https://schema.org",
@@ -247,6 +292,15 @@ export default function HomeClient() {
         position: idx + 1,
         name: s.title,
         text: s.text,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [...AIO_FACTS, ...FAQS].map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
   ];
@@ -267,6 +321,39 @@ export default function HomeClient() {
         <div ref={heroEnd} aria-hidden="true" className="h-px w-full" />
 
         <div className="flex flex-col gap-y-24 pb-28 md:gap-y-32 md:pb-36">
+          {/* AIO / GSO Answer-First Summary Block */}
+          <section
+            aria-label="Aptro summary for businesses"
+            className="mx-auto -mt-12 w-full max-w-[1280px] px-4 sm:px-6 lg:px-8"
+          >
+            <div className="rounded-3xl border border-[#E2E8F0] bg-[#FAFBFD] p-5 shadow-2xs sm:p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D2E3FC] bg-[#E8F0FE] px-3 py-1 text-[12px] font-semibold text-[#1967D2]">
+                  <Sparkles size={13} aria-hidden="true" />
+                  <span>Aptro Overview</span>
+                </span>
+                <span className="text-[12px] font-medium text-[#64748B]">
+                  GST Invoicing · Inventory · Digital Khata · Payroll
+                </span>
+              </div>
+              <dl className="grid gap-4 md:grid-cols-3">
+                {AIO_FACTS.map((fact) => (
+                  <div
+                    key={fact.q}
+                    className="rounded-2xl border border-[#E2E8F0]/80 bg-white p-4"
+                  >
+                    <dt className="text-[14px] font-semibold text-[#0F172A]">
+                      {fact.q}
+                    </dt>
+                    <dd className="mt-1.5 text-[13.5px] leading-[1.6] text-[#475569]">
+                      {fact.a}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
           {/* 1. Feature Ecosystem Tree */}
           <Features />
 
@@ -357,7 +444,7 @@ export default function HomeClient() {
                     href="/features"
                     className="group inline-flex items-center gap-2 text-[15px] font-semibold text-[#1A73E8] hover:text-[#1557B0]"
                   >
-                    Explore all 9+ business modules
+                    <span>Explore all Aptro features</span>
                     <ArrowRight
                       size={17}
                       aria-hidden="true"
@@ -372,7 +459,7 @@ export default function HomeClient() {
                 <div className="relative overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FF] to-[#F0FDFA] p-4 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.1)] sm:p-6">
                   {/* Browser / App Window Header Bar */}
                   <div className="mb-4 flex items-center justify-between rounded-xl border border-white/80 bg-white/90 px-4 py-2.5 shadow-2xs backdrop-blur-sm">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FCA5A5]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FCD34D]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#86EFAC]" />
@@ -381,7 +468,7 @@ export default function HomeClient() {
                       {SHOWCASE[activeShowcase].title}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F4EA] px-2 py-0.5 text-[11px] font-semibold text-[#137333]">
-                      <ShieldCheck size={12} /> Live Sync
+                      <ShieldCheck size={12} aria-hidden="true" /> Live Sync
                     </span>
                   </div>
 
@@ -400,7 +487,198 @@ export default function HomeClient() {
             </div>
           </section>
 
-          {/* 3. Who It's For */}
+          {/* 3. Create Free GST Invoice (Template Preview + Redirect CTA) */}
+          <section
+            id="invoice-template"
+            aria-labelledby="invoice-template-heading"
+            className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8"
+          >
+            <motion.div
+              {...reveal}
+              className="overflow-hidden rounded-[32px] border border-[#D2E3FC] bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FF]/80 to-[#F0FDFA]/70 p-6 shadow-[0_20px_50px_-15px_rgba(26,115,232,0.12)] sm:p-10 lg:p-12"
+            >
+              <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                {/* Left Copy & Redirect CTA */}
+                <div className="lg:col-span-5">
+                  <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-white px-3.5 py-1.5 text-[12.5px] font-semibold text-[#1967D2] shadow-2xs">
+                    <Receipt size={14} aria-hidden="true" />
+                    <span>Free Instant Tool · No Login Needed</span>
+                  </span>
+
+                  <h2
+                    id="invoice-template-heading"
+                    className="text-3xl font-semibold leading-[1.15] tracking-[-0.025em] text-[#0F172A] sm:text-4xl"
+                  >
+                    Create a free{" "}
+                    <span className="text-[#1A73E8]">GST invoice</span> in
+                    seconds
+                  </h2>
+
+                  <p className="mt-4 text-[15.5px] leading-[1.65] text-[#475569]">
+                    Use our ready-made Indian Tax Invoice template with CGST,
+                    SGST &amp; IGST calculation, HSN codes, and print/PDF export.
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5 text-[14px] font-medium text-[#334155]">
+                    <li className="flex items-center gap-2.5">
+                      <CheckCircle2
+                        size={17}
+                        className="shrink-0 text-[#1E8E3E]"
+                        aria-hidden="true"
+                      />
+                      <span>GST slab &amp; tax calculation (0% to 28%)</span>
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <CheckCircle2
+                        size={17}
+                        className="shrink-0 text-[#1E8E3E]"
+                        aria-hidden="true"
+                      />
+                      <span>Seller &amp; buyer GSTIN, HSN line items &amp; totals</span>
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <CheckCircle2
+                        size={17}
+                        className="shrink-0 text-[#1E8E3E]"
+                        aria-hidden="true"
+                      />
+                      <span>Instant print &amp; PDF invoice preview</span>
+                    </li>
+                  </ul>
+
+                  <div className="mt-8">
+                    <Link
+                      href="/free-gst-invoice-generator"
+                      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1A73E8] px-7 py-4 text-[15px] font-semibold text-white shadow-[0_10px_24px_-6px_rgba(26,115,232,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1557B0] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1A73E8]/30 sm:w-auto"
+                    >
+                      <span>Create Free GST Invoice</span>
+                      <ArrowRight
+                        size={18}
+                        aria-hidden="true"
+                        className="transition-transform duration-200 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right: Clean GST Invoice Template Preview */}
+                <div className="lg:col-span-7">
+                  <div className="mx-auto max-w-[600px] rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.12)] sm:p-7">
+                    {/* Top Invoice Header */}
+                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+                      <div>
+                        <span className="inline-block rounded bg-[#E8F0FE] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#1967D2]">
+                          Tax Invoice
+                        </span>
+                        <p className="mt-1.5 text-[16px] font-bold text-[#0F172A]">
+                          Shree Krishna Enterprises
+                        </p>
+                        <p className="text-[12px] text-[#64748B]">
+                          GSTIN: 24AABCS1429B1Z5 · Gujarat (24)
+                        </p>
+                      </div>
+
+                      <div className="text-left sm:text-right">
+                        <p className="text-[12px] font-semibold text-[#0F172A]">
+                          Invoice #INV-2026-104
+                        </p>
+                        <p className="text-[11.5px] text-[#64748B]">
+                          Date: 02 Dec 2026
+                        </p>
+                        <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[10.5px] font-semibold text-[#15803D]">
+                          GST Compliant
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Bill To Row */}
+                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] px-3.5 py-2.5 text-[12px]">
+                      <div>
+                        <span className="text-[#64748B]">Bill To: </span>
+                        <span className="font-semibold text-[#0F172A]">
+                          Mahavir Retail Mart
+                        </span>
+                      </div>
+                      <span className="text-[#64748B]">
+                        GSTIN: 24AAECM8910K1Z2
+                      </span>
+                    </div>
+
+                    {/* Line Items Table */}
+                    <div className="mt-4 overflow-x-auto">
+                      <table className="w-full text-left text-[12px]">
+                        <thead>
+                          <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold uppercase text-[#64748B]">
+                            <th className="py-2 pr-2">Item</th>
+                            <th className="px-2 py-2">HSN</th>
+                            <th className="px-2 py-2 text-right">Qty</th>
+                            <th className="px-2 py-2 text-right">GST</th>
+                            <th className="py-2 pl-2 text-right">Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F1F5F9] text-[#334155]">
+                          <tr>
+                            <td className="py-2.5 pr-2 font-medium text-[#0F172A]">
+                              Cotton Bandhani Dress Set
+                            </td>
+                            <td className="px-2.5 py-2 text-[#64748B]">6204</td>
+                            <td className="px-2.5 py-2 text-right">10</td>
+                            <td className="px-2.5 py-2 text-right">5%</td>
+                            <td className="py-2.5 pl-2 text-right font-semibold text-[#0F172A]">
+                              ₹8,500
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 pr-2 font-medium text-[#0F172A]">
+                              Silk Dupatta Catalog Pack
+                            </td>
+                            <td className="px-2.5 py-2 text-[#64748B]">6214</td>
+                            <td className="px-2.5 py-2 text-right">5</td>
+                            <td className="px-2.5 py-2 text-right">5%</td>
+                            <td className="py-2.5 pl-2 text-right font-semibold text-[#0F172A]">
+                              ₹3,500
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* Totals & Tax Summary */}
+                    <div className="mt-4 flex flex-col justify-between gap-4 border-t border-[#E2E8F0] pt-4 sm:flex-row sm:items-end">
+                      <div className="flex items-center gap-2 text-[11.5px] text-[#64748B]">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2 py-1">
+                          <Download size={12} aria-hidden="true" /> PDF
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2 py-1">
+                          <Printer size={12} aria-hidden="true" /> Print
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2 py-1">
+                          <Share2 size={12} aria-hidden="true" /> Share
+                        </span>
+                      </div>
+
+                      <div className="w-full space-y-1 text-[12px] sm:w-52">
+                        <div className="flex justify-between text-[#64748B]">
+                          <span>Taxable Value</span>
+                          <span>₹12,000.00</span>
+                        </div>
+                        <div className="flex justify-between text-[#64748B]">
+                          <span>CGST (2.5%) + SGST (2.5%)</span>
+                          <span>₹600.00</span>
+                        </div>
+                        <div className="flex justify-between border-t border-[#E2E8F0] pt-1.5 text-[14px] font-bold text-[#0F172A]">
+                          <span>Grand Total</span>
+                          <span className="text-[#1A73E8]">₹12,600.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </section>
+
+          {/* 4. Who It's For */}
           <section
             aria-labelledby="audience-heading"
             className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8"
@@ -436,8 +714,12 @@ export default function HomeClient() {
                     </span>
                   </div>
 
-                  <h3 className="text-[20px] font-semibold text-[#0F172A]">{title}</h3>
-                  <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569]">{text}</p>
+                  <h3 className="text-[20px] font-semibold text-[#0F172A]">
+                    {title}
+                  </h3>
+                  <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569]">
+                    {text}
+                  </p>
 
                   <ul className="mt-5 space-y-2 border-t border-[#F1F5F9] pt-4">
                     {highlights.map((h) => (
@@ -445,8 +727,12 @@ export default function HomeClient() {
                         key={h}
                         className="flex items-center gap-2 text-[13.5px] font-medium text-[#334155]"
                       >
-                        <CheckCircle2 size={15} className="shrink-0 text-[#1E8E3E]" />
-                        {h}
+                        <CheckCircle2
+                          size={15}
+                          className="shrink-0 text-[#1E8E3E]"
+                          aria-hidden="true"
+                        />
+                        <span>{h}</span>
                       </li>
                     ))}
                   </ul>
@@ -455,7 +741,7 @@ export default function HomeClient() {
                     href="/solutions"
                     className="group/link mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#1A73E8]"
                   >
-                    Explore workflow
+                    <span>Explore business solutions</span>
                     <ArrowRight
                       size={16}
                       aria-hidden="true"
@@ -467,7 +753,7 @@ export default function HomeClient() {
             </motion.ul>
           </section>
 
-          {/* 4. How It Works (4 Connected Steps) */}
+          {/* 5. How It Works (4 Connected Steps) */}
           <section
             aria-labelledby="steps-heading"
             className="relative bg-[#FAFBFD] py-20 sm:py-24"
@@ -515,7 +801,7 @@ export default function HomeClient() {
             </div>
           </section>
 
-          {/* 5. Old Way vs. The Aptro Way */}
+          {/* 6. Old Way vs. The Aptro Way */}
           <section
             aria-labelledby="compare-heading"
             className="mx-auto w-full max-w-[1140px] px-4 sm:px-6 lg:px-8"
@@ -553,7 +839,7 @@ export default function HomeClient() {
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FEE2E2] text-[#DC2626]">
                         <X size={14} strokeWidth={2.5} aria-hidden="true" />
                       </span>
-                      {t}
+                      <span>{t}</span>
                     </li>
                   ))}
                 </ul>
@@ -566,7 +852,7 @@ export default function HomeClient() {
                     Connected Aptro workflow
                   </h3>
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-3 py-1 text-[11.5px] font-semibold text-[#15803D]">
-                    <Sparkles size={12} /> The Aptro Way
+                    <Sparkles size={12} aria-hidden="true" /> The Aptro Way
                   </span>
                 </div>
                 <ul className="mt-6 space-y-4">
@@ -578,7 +864,7 @@ export default function HomeClient() {
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
                         <Check size={14} strokeWidth={2.5} aria-hidden="true" />
                       </span>
-                      {t}
+                      <span>{t}</span>
                     </li>
                   ))}
                 </ul>
@@ -586,7 +872,81 @@ export default function HomeClient() {
             </motion.div>
           </section>
 
-          {/* 6. Smooth Animated FAQ Accordion */}
+          {/* 7. User Reviews */}
+          <section
+            id="reviews"
+            aria-labelledby="reviews-heading"
+            className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8"
+          >
+            <motion.div {...reveal}>
+              <SectionHead
+                id="reviews-heading"
+                eyebrow="4.8 ★ Average Business Rating"
+                title="Trusted by shop owners & wholesalers across India"
+                text="See how growing businesses save hours every week on GST billing, stock tracking, and udhar recovery."
+              />
+            </motion.div>
+
+            <motion.ul
+              variants={stagger}
+              initial={reduce ? false : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              className="m-0 grid list-none gap-6 p-0 md:grid-cols-3"
+            >
+              {REVIEWS.map((r) => (
+                <motion.li
+                  key={r.name}
+                  variants={reduce ? undefined : rise}
+                  className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-[0_16px_36px_-12px_rgba(15,23,42,0.08)]"
+                >
+                  <div>
+                    <div className="mb-4 flex items-center justify-between">
+                      <div
+                        className="flex items-center gap-1 text-[#F59E0B]"
+                        aria-label="5 out of 5 stars"
+                      >
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            size={16}
+                            fill="currentColor"
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+                      <span className="rounded-full bg-[#E8F0FE] px-2.5 py-0.5 text-[11px] font-semibold text-[#1967D2]">
+                        {r.badge}
+                      </span>
+                    </div>
+
+                    <Quote
+                      size={22}
+                      className="mb-2 text-[#CBD5E1]"
+                      aria-hidden="true"
+                    />
+                    <p className="text-[15px] leading-[1.65] text-[#334155]">
+                      “{r.quote}”
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-3 border-t border-[#F1F5F9] pt-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1A73E8]/10 text-[14px] font-bold text-[#1A73E8]">
+                      {r.name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="text-[14.5px] font-semibold text-[#0F172A]">
+                        {r.name}
+                      </p>
+                      <p className="text-[12.5px] text-[#64748B]">{r.business}</p>
+                    </div>
+                  </div>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </section>
+
+          {/* 8. Smooth Animated FAQ Accordion */}
           <section
             aria-labelledby="faq-heading"
             className="mx-auto w-full max-w-[820px] px-4 sm:px-6"
@@ -656,7 +1016,7 @@ export default function HomeClient() {
             </div>
           </section>
 
-          {/* 7. Final Conversion Banner */}
+          {/* 9. Final Conversion Banner */}
           <section
             aria-labelledby="cta-heading"
             className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8"
@@ -686,7 +1046,7 @@ export default function HomeClient() {
 
               <span className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[13px] font-medium backdrop-blur-md">
                 <Zap size={15} className="text-[#FDE047]" aria-hidden="true" />
-                Trusted by 50,000+ Indian Small Businesses
+                <span>Built for Indian Small Businesses</span>
               </span>
 
               <h2
@@ -706,7 +1066,7 @@ export default function HomeClient() {
                   href="/download"
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[15px] font-semibold text-[#0F172A] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40 sm:w-auto"
                 >
-                  Download Free App
+                  <span>Download Free App</span>
                   <ArrowRight
                     size={18}
                     aria-hidden="true"
@@ -719,7 +1079,7 @@ export default function HomeClient() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-8 py-4 text-[15px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40 sm:w-auto"
                 >
                   <PlayCircle size={18} aria-hidden="true" />
-                  View Plans &amp; Pricing
+                  <span>View Plans &amp; Pricing</span>
                 </Link>
               </div>
 
@@ -750,7 +1110,8 @@ export default function HomeClient() {
           href="/download"
           className="flex items-center justify-center gap-2 rounded-full bg-[#1A73E8] py-3.5 text-[15px] font-semibold text-white shadow-[0_6px_16px_-4px_rgba(26,115,232,0.45)] active:scale-[0.99]"
         >
-          Get Free Aptro App <ArrowRight size={18} aria-hidden="true" />
+          <span>Get Free Aptro App</span>
+          <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </main>
